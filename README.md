@@ -58,7 +58,7 @@ Scoop creates a **Veyra (NVIDIA)** Start Menu shortcut and preserves `runtime_lo
 
 ### Jasna (NVIDIA)
 
-[Jasna](https://github.com/Kruk2/jasna) is a GPU-accelerated video mosaic detection and restoration tool. This manifest installs the official **Windows NVIDIA** release, which is distributed as a two-part 7z archive (approximately 3.2 GiB for v0.12.3).
+[Jasna](https://github.com/Kruk2/jasna) is a GPU-accelerated video mosaic detection and restoration tool. This manifest installs the official **Windows NVIDIA** release, which is distributed as a two-part 7z archive (download both numbered archive parts).
 
 ```powershell
 scoop install lonefisher/jasna
@@ -69,6 +69,8 @@ Scoop verifies each archive part using its SHA-256, extracts the first `.7z.001`
 Jasna requires an NVIDIA GPU and a recent driver. Its installation path must contain only English/ASCII characters and should be on a local NTFS SSD.
 
 ## Updating
+
+Excavator is scheduled hourly (GitHub may delay scheduled runs). Per-manifest update errors are logged without blocking successful updates to other packages. See the Excavator run log for individual errors.
 
 Normal Scoop updates are sufficient:
 

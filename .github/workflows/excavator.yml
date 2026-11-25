@@ -20,4 +20,6 @@ jobs:
         uses: ScoopInstaller/GithubActions@5bceeda181721d9d10a18fdcc3ddca6f33467ae6 # v3.0.0
         env:
           SKIP_UPDATED: 1
-          THROW_ERROR: 1
+          # Continue after a single manifest fails, so valid updates are still committed.
+          # Scoop logs per-app errors; fail-fast would discard all pending updates.
+          THROW_ERROR: 0
