@@ -41,9 +41,9 @@
     ],
     "persist": "FishGramData",
     "checkver": {
-        "url": "https://api.github.com/repos/lonefisher/fishgram/releases",
-        "jsonpath": "$[?(@.prerelease == true && @.draft == false)].tag_name",
-        "regex": "v([\\d.]+-r\\d+)-beta"
+        "url": "https://api.github.com/repos/lonefisher/fishgram/releases/tags/v7.4.2-r13-beta",
+        "jsonpath": "$.tag_name",
+        "regex": "v(7\\.4\\.2-r13)-beta"
     },
     "autoupdate": {
         "bin": [
