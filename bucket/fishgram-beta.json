@@ -1,0 +1,79 @@
+{
+    "version": "7.4.7-r12-beta",
+    "description": "FishGram beta - unofficial Telegram Desktop client (Windows 11 x64 prerelease), installed separately from fishgram.",
+    "homepage": "https://github.com/lonefisher/fishgram",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/lonefisher/fishgram/releases/download/v7.4.7-r12-beta/FishGram-7.4.7-r12-beta-windows-x64.zip",
+            "hash": "04fda36d111b66d3c455685aa3b83b19a024d0f43a9b3c86e4f923195987397c"
+        }
+    },
+    "pre_install": [
+        "$appRoot = Split-Path $dir",
+        "$stableRoot = Join-Path (Split-Path $appRoot) 'fishgram'",
+        "if (Test-Path -LiteralPath (Join-Path $stableRoot 'current')) { throw 'fishgram is already installed. Stopping fishgram-beta without changing that installation.' }",
+        "$running = Get-Process -Name Telegram -ErrorAction SilentlyContinue | Where-Object { $_.Path -and (Split-Path (Split-Path $_.Path)) -eq $appRoot }",
+        "if ($running) { throw 'Exit FishGram Beta before upgrading or reinstalling it.' }",
+        "New-Item -ItemType Directory -Path (Join-Path $dir 'FishGramBetaData') -Force | Out-Null",
+        "$launcher = '@echo off' + \"`r`n\" + 'start \"\" \"%~dp0..\\' + $version + '\\Telegram.exe\" -workdir \"%~dp0FishGramBetaData\" %*'",
+        "Set-Content -LiteralPath (Join-Path $dir 'Start-FishGram.cmd') -Value $launcher -Encoding Ascii"
+    ],
+    "post_install": [
+        "$program = (Join-Path $original_dir 'Telegram.exe').Replace('\\', '/')",
+        "$markers = Join-Path $dir 'externalupdater.d'",
+        "New-Item -ItemType Directory -Path $markers -Force | Out-Null",
+        "[IO.File]::WriteAllText((Join-Path $markers 'scoop'), $program, [Text.UTF8Encoding]::new($false))"
+    ],
+    "bin": [
+        [
+            "..\\7.4.7-r12-beta\\Telegram.exe",
+            "fishgram-beta",
+            "-workdir \"$persist_dir\\FishGramBetaData\""
+        ]
+    ],
+    "shortcuts": [
+        [
+            "..\\7.4.7-r12-beta\\Telegram.exe",
+            "Fishgram Beta",
+            "-workdir \"$persist_dir\\FishGramBetaData\""
+        ]
+    ],
+    "persist": "FishGramBetaData",
+    "checkver": {
+        "url": "https://api.github.com/repos/lonefisher/fishgram/releases",
+        "regex": "v([\\d.]+-r\\d+-beta)"
+    },
+    "autoupdate": {
+        "bin": [
+            [
+                "..\\$version\\Telegram.exe",
+                "fishgram-beta",
+                "-workdir \"$persist_dir\\FishGramBetaData\""
+            ]
+        ],
+        "shortcuts": [
+            [
+                "..\\$version\\Telegram.exe",
+                "Fishgram Beta",
+                "-workdir \"$persist_dir\\FishGramBetaData\""
+            ]
+        ],
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/lonefisher/fishgram/releases/download/v$version/FishGram-$version-windows-x64.zip",
+                "hash": {
+                    "url": "https://github.com/lonefisher/fishgram/releases/download/v$version/SHA256SUMS",
+                    "regex": "$sha256\\s+$basename"
+                }
+            }
+        }
+    },
+    "notes": [
+        "Prerelease package, separate from fishgram. Run 'fishgram-beta' or use the Fishgram Beta shortcut.",
+        "Accounts and settings persist in FishGramBetaData, not in fishgram's FishGramData.",
+        "Installation stops if Scoop's fishgram is already installed. This package does not modify that installation.",
+        "Update with 'scoop update fishgram-beta'. The client's built-in updater is disabled for this installation.",
+        "Launchers pass -workdir to the persisted FishGramBetaData directory. FishGramData shipped in the archive is not the persisted profile."
+    ]
+}

@@ -25,9 +25,19 @@ Run `fishgram` or use the **Fishgram** shortcut. Scoop preserves accounts and se
 
 The canonical package ID is `fishgram`, with display name **Fishgram**. The release remains a prerelease: the historical `-beta` release tag and download URLs are unchanged, and the client's built-in updater remains disabled.
 
-The legacy `fishgram-beta` manifest has been removed from this bucket. Existing local installations and their account data are not deleted, but the old ID no longer receives updates from this bucket. Do not install both IDs side by side, because they share the command and shortcut. The new manifest refuses installation while the legacy package is installed. Renaming a Scoop ID does not migrate its persisted data: back up and verify `persist/fishgram-beta/FishGramData` before any migration. No existing account data is moved or deleted by this naming change.
+`fishgram` and `fishgram-beta` are separate packages. Do not install both. Each manifest stops installation when the other package is already present, and neither one changes the other package's files. Switching package IDs does not migrate persisted data.
 
-The command and shortcut launch the EXE in its actual version directory. FishGram's installation lock rejects Scoop's `current` directory junction. For the canonical package, update with `scoop update fishgram`. Existing legacy installations need a separate, verified data migration before switching IDs.
+The command and shortcut launch the EXE in its actual version directory. FishGram's installation lock rejects Scoop's `current` directory junction. For this package, update with `scoop update fishgram`.
+
+### Fishgram Beta
+
+[FishGram v7.4.7-r12-beta](https://github.com/lonefisher/fishgram/releases/tag/v7.4.7-r12-beta) is a GitHub prerelease. Scoop installs it as `fishgram-beta`, in its own app directory.
+
+```powershell
+scoop install lonefisher/fishgram-beta
+```
+
+Run `fishgram-beta` or use the **Fishgram Beta** shortcut. Accounts and settings persist in `FishGramBetaData`, separate from `fishgram`'s `FishGramData`. The client's built-in updater is disabled. Update with `scoop update fishgram-beta`.
 
 ### RHI
 
@@ -77,6 +87,7 @@ Normal Scoop updates are sufficient:
 ```powershell
 scoop update
 scoop update fishgram
+scoop update fishgram-beta
 scoop update rhi
 scoop update veyra-nvidia
 scoop update jasna
