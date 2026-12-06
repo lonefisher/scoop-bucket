@@ -42,8 +42,25 @@ jobs:
           $scoopHome = if ($env:SCOOP_HOME_DIR) { $env:SCOOP_HOME_DIR } else { Join-Path $env:USERPROFILE 'scoop' }
           $env:Path = "$(Join-Path $scoopHome 'shims');" + $env:Path
           scoop config aria2-enabled false
-          scoop bucket add local "${{ github.workspace }}"
+          # Scoop 0.6 only accepts a Git URL for `bucket add`. Link this checkout in place so the job installs this pull request's manifests, not master.
+          $bucketLink = Join-Path $scoopHome 'buckets\local'
+          New-Item -ItemType Directory -Force -Path (Split-Path $bucketLink) | Out-Null
+          if (Test-Path -LiteralPath $bucketLink) {
+            Remove-Item -LiteralPath $bucketLink -Force -Recurse
+          }
+          New-Item -ItemType SymbolicLink -Path $bucketLink -Target "${{ github.workspace }}" | Out-Null
+          $betaManifest = Join-Path $bucketLink 'bucket\fishgram-beta.json'
+          if (-not (Test-Path -LiteralPath $betaManifest)) {
+            throw "Linked bucket is missing $betaManifest"
+          }
+          if ((Get-Content -Raw -LiteralPath $betaManifest) -match "throw 'fishgram is already installed") {
+            throw 'This checkout still refuses to install fishgram-beta beside fishgram.'
+          }
+          scoop bucket list
           scoop install local/fishgram
+          if (-not (Test-Path -LiteralPath (Join-Path $scoopHome 'apps\fishgram\current'))) {
+            throw 'scoop install local/fishgram did not create apps\fishgram\current'
+          }
 
           function Get-TreeManifest([string]$Root) {
             $rootFull = [System.IO.Path]::GetFullPath($Root)
@@ -83,7 +100,9 @@ jobs:
           Write-Host "Recorded fishgram manifest: apps $((($beforeApps -split "`n") | Measure-Object).Count) entries, persist $((($beforePersist -split "`n") | Measure-Object).Count) entries."
 
           scoop install local/fishgram-beta
-          if ($LASTEXITCODE -ne 0) { throw "scoop install fishgram-beta failed: $LASTEXITCODE" }
+          if (-not (Test-Path -LiteralPath (Join-Path $scoopHome 'apps\fishgram-beta\current'))) {
+            throw 'scoop install local/fishgram-beta did not create apps\fishgram-beta\current'
+          }
 
           $afterApps = Get-TreeManifest $apps
           $afterPersist = Get-TreeManifest $persist
