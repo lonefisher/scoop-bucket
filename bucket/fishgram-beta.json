@@ -12,7 +12,7 @@
     "pre_install": [
         "$appRoot = Split-Path $dir",
         "$stableRoot = Join-Path (Split-Path $appRoot) 'fishgram'",
-        "if (Test-Path -LiteralPath (Join-Path $stableRoot 'current')) { throw 'fishgram is already installed. Stopping fishgram-beta without changing that installation.' }",
+        "if (Test-Path -LiteralPath (Join-Path $stableRoot 'current')) { Write-Host 'fishgram is also installed. fishgram-beta keeps its data in FishGramBetaData, separate from fishgram FishGramData.' }",
         "$running = Get-Process -Name Telegram -ErrorAction SilentlyContinue | Where-Object { $_.Path -and (Split-Path (Split-Path $_.Path)) -eq $appRoot }",
         "if ($running) { throw 'Exit FishGram Beta before upgrading or reinstalling it.' }",
         "New-Item -ItemType Directory -Path (Join-Path $dir 'FishGramBetaData') -Force | Out-Null",
@@ -72,7 +72,7 @@
     "notes": [
         "Prerelease package, separate from fishgram. Run 'fishgram-beta' or use the Fishgram Beta shortcut.",
         "Accounts and settings persist in FishGramBetaData, not in fishgram's FishGramData.",
-        "Installation stops if Scoop's fishgram is already installed. This package does not modify that installation.",
+        "This package can be installed while Scoop's fishgram is already installed. It does not modify that installation, its shortcuts, shims, or FishGramData.",
         "Update with 'scoop update fishgram-beta'. The client's built-in updater is disabled for this installation.",
         "Launchers pass -workdir to the persisted FishGramBetaData directory. FishGramData shipped in the archive is not the persisted profile."
     ]
