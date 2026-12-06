@@ -12,7 +12,7 @@
     "pre_install": [
         "$appRoot = Split-Path $dir",
         "$legacyRoot = Join-Path (Split-Path $appRoot) 'fishgram-beta'",
-        "if (Test-Path -LiteralPath (Join-Path $legacyRoot 'current')) { throw 'fishgram-beta is already installed. Keep using it until its FishGramData has been backed up and migrated; do not install both package IDs together.' }",
+        "if (Test-Path -LiteralPath (Join-Path $legacyRoot 'current')) { Write-Host 'fishgram-beta is also installed. fishgram keeps its data in FishGramData, separate from fishgram-beta FishGramBetaData.' }",
         "$running = Get-Process -Name Telegram -ErrorAction SilentlyContinue | Where-Object { $_.Path -and (Split-Path (Split-Path $_.Path)) -eq $appRoot }",
         "if ($running) { throw 'Exit FishGram before upgrading or reinstalling it.' }",
         "New-Item -ItemType Directory -Path (Join-Path $dir 'FishGramData') -Force | Out-Null",
@@ -71,6 +71,6 @@
         "This candidate has not completed Windows UI or actual account testing; see the Release notes.",
         "Run 'fishgram' or use the Fishgram shortcut. Accounts and settings persist in FishGramData.",
         "Update with 'scoop update fishgram'. The client's built-in updater is disabled for this installation.",
-        "The package ID is fishgram; this remains a prerelease build, not a stable-release promotion. Do not install alongside fishgram-beta."
+        "The package ID is fishgram; this remains a prerelease build, not a stable-release promotion. It can be installed while fishgram-beta is already installed. Accounts stay in FishGramData, separate from fishgram-beta's FishGramBetaData."
     ]
 }

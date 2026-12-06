@@ -25,7 +25,7 @@ Run `fishgram` or use the **Fishgram** shortcut. Scoop preserves accounts and se
 
 The canonical package ID is `fishgram`, with display name **Fishgram**. The release remains a prerelease: the historical `-beta` release tag and download URLs are unchanged, and the client's built-in updater remains disabled.
 
-`fishgram` and `fishgram-beta` use separate app directories and separate persisted profiles (`FishGramData` and `FishGramBetaData`). Installing `fishgram-beta` continues when Scoop's `fishgram` is already present, and that install does not change `fishgram`'s files, shortcuts, shims, or persist data. The `fishgram` manifest still refuses to install when `fishgram-beta` is already present. Switching package IDs does not migrate persisted data.
+`fishgram` and `fishgram-beta` use separate app directories and separate persisted profiles (`FishGramData` and `FishGramBetaData`). Either package can be installed while the other is already present, and that install does not change the other package's files, shortcuts, shims, or persist data. Switching package IDs does not migrate persisted data.
 
 The command and shortcut launch the EXE in its actual version directory. FishGram's installation lock rejects Scoop's `current` directory junction. For this package, update with `scoop update fishgram`.
 
