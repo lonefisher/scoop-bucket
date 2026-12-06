@@ -42,22 +42,19 @@ jobs:
           $scoopHome = if ($env:SCOOP_HOME_DIR) { $env:SCOOP_HOME_DIR } else { Join-Path $env:USERPROFILE 'scoop' }
           $env:Path = "$(Join-Path $scoopHome 'shims');" + $env:Path
           scoop config aria2-enabled false
-          # Scoop 0.6 only accepts a Git URL for `bucket add`. Link this checkout in place so the job installs this pull request's manifests, not master.
-          $bucketLink = Join-Path $scoopHome 'buckets\local'
-          New-Item -ItemType Directory -Force -Path (Split-Path $bucketLink) | Out-Null
-          if (Test-Path -LiteralPath $bucketLink) {
-            Remove-Item -LiteralPath $bucketLink -Force -Recurse
-          }
-          New-Item -ItemType SymbolicLink -Path $bucketLink -Target "${{ github.workspace }}" | Out-Null
-          $betaManifest = Join-Path $bucketLink 'bucket\fishgram-beta.json'
+          # Scoop 0.6 rejects a filesystem path in `bucket add`, and `scoop install` then runs `git pull` in every bucket that has a .git directory. Copy only the manifests so this pull request is installed and that pull is skipped.
+          $bucketManifests = Join-Path $scoopHome 'buckets\local\bucket'
+          New-Item -ItemType Directory -Force -Path $bucketManifests | Out-Null
+          Copy-Item -Path "${{ github.workspace }}\bucket\*" -Destination $bucketManifests -Force
+          $betaManifest = Join-Path $bucketManifests 'fishgram-beta.json'
           if (-not (Test-Path -LiteralPath $betaManifest)) {
-            throw "Linked bucket is missing $betaManifest"
+            throw "Copied bucket is missing $betaManifest"
           }
           if ((Get-Content -Raw -LiteralPath $betaManifest) -match "throw 'fishgram is already installed") {
             throw 'This checkout still refuses to install fishgram-beta beside fishgram.'
           }
           scoop bucket list
-          scoop install local/fishgram
+          scoop install --no-update-scoop local/fishgram
           if (-not (Test-Path -LiteralPath (Join-Path $scoopHome 'apps\fishgram\current'))) {
             throw 'scoop install local/fishgram did not create apps\fishgram\current'
           }
@@ -99,7 +96,7 @@ jobs:
           $beforePersist | Out-File -FilePath "$env:RUNNER_TEMP\fishgram-persist-before.txt" -Encoding utf8
           Write-Host "Recorded fishgram manifest: apps $((($beforeApps -split "`n") | Measure-Object).Count) entries, persist $((($beforePersist -split "`n") | Measure-Object).Count) entries."
 
-          scoop install local/fishgram-beta
+          scoop install --no-update-scoop local/fishgram-beta
           if (-not (Test-Path -LiteralPath (Join-Path $scoopHome 'apps\fishgram-beta\current'))) {
             throw 'scoop install local/fishgram-beta did not create apps\fishgram-beta\current'
           }
