@@ -57,8 +57,11 @@ jobs:
           & .\scoop_core\bin\scoop.ps1 install --no-update-scoop $manifest
           if ($LASTEXITCODE -ne 0) { throw 'Scoop could not install veyra-nvidia.' }
 
-          $current = Join-Path $env:SCOOP 'apps\veyra-nvidia\current'
-          $launcher = Join-Path $current 'Veyra.exe'
+          $version = (Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).version
+          $appRoot = Join-Path $env:SCOOP 'apps\veyra-nvidia'
+          $current = Join-Path $appRoot 'current'
+          $versionDir = Join-Path $appRoot $version
+          $launcher = Join-Path $versionDir 'Veyra.exe'
           $startMenu = [Environment]::GetFolderPath('StartMenu')
           $shortcutPath = Join-Path $startMenu 'Programs\Scoop Apps\Veyra (NVIDIA).lnk'
           if (!(Test-Path -LiteralPath $launcher -PathType Leaf) -or !(Test-Path -LiteralPath $shortcutPath -PathType Leaf)) {
@@ -66,6 +69,7 @@ jobs:
           }
           $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcutPath)
           if ($shortcut.TargetPath -ne $launcher) { throw "Unexpected shortcut target: $($shortcut.TargetPath)" }
+          if ($shortcut.WorkingDirectory -ne $versionDir) { throw "Unexpected shortcut working directory: $($shortcut.WorkingDirectory)" }
 
           $userData = Get-Item -LiteralPath (Join-Path $current 'runtime_local\user-data-2.0.0')
           $persist = Join-Path $env:SCOOP 'persist\veyra-nvidia\runtime_local\user-data-2.0.0'

@@ -13,7 +13,7 @@
     "pre_install": "New-Item -ItemType Directory -Path (Join-Path $dir 'runtime_local') -Force | Out-Null",
     "shortcuts": [
         [
-            "Veyra.exe",
+            "..\\2.2.4\\Veyra.exe",
             "Veyra (NVIDIA)"
         ]
     ],
@@ -25,6 +25,12 @@
     },
     "autoupdate": {
         "extract_dir": "Veyra-$version-NVIDIA-win64-portable",
+        "shortcuts": [
+            [
+                "..\\$version\\Veyra.exe",
+                "Veyra (NVIDIA)"
+            ]
+        ],
         "architecture": {
             "64bit": {
                 "url": "https://github.com/Likely7/Veyra-NRVideo/releases/download/v$version/Veyra-$version-NVIDIA-win64-portable.zip"
