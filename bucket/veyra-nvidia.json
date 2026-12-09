@@ -1,0 +1,40 @@
+{
+    "version": "2.2.5",
+    "description": "Veyra - GPU-accelerated video player and real-time enhancement suite (NVIDIA portable build).",
+    "homepage": "https://github.com/Likely7/Veyra-NRVideo",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Likely7/Veyra-NRVideo/releases/download/v2.2.5/Veyra-2.2.5-NVIDIA-win64-portable.zip",
+            "hash": "33570e6958582fc73304f470ec5e0d1b88c1d7225cb042a5ee521b286eca5e4e"
+        }
+    },
+    "extract_dir": "Veyra-2.2.5-NVIDIA-win64-portable",
+    "pre_install": "New-Item -ItemType Directory -Path (Join-Path $dir 'runtime_local') -Force | Out-Null",
+    "shortcuts": [
+        [
+            "..\\2.2.5\\Veyra.exe",
+            "Veyra (NVIDIA)"
+        ]
+    ],
+    "persist": "runtime_local/user-data-2.0.0",
+    "checkver": {
+        "url": "https://api.github.com/repos/Likely7/Veyra-NRVideo/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v([\\d.]+)"
+    },
+    "autoupdate": {
+        "extract_dir": "Veyra-$version-NVIDIA-win64-portable",
+        "shortcuts": [
+            [
+                "..\\$version\\Veyra.exe",
+                "Veyra (NVIDIA)"
+            ]
+        ],
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Likely7/Veyra-NRVideo/releases/download/v$version/Veyra-$version-NVIDIA-win64-portable.zip"
+            }
+        }
+    }
+}
