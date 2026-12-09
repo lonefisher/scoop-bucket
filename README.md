@@ -56,16 +56,6 @@ scoop install versions/windowsdesktop-runtime-8.0
 
 The RHI manifest is configured for Scoop's Inno Setup extraction and is automatically checked for upstream GitHub releases by the repository's Excavator workflow.
 
-### Veyra (NVIDIA)
-
-[Veyra](https://github.com/Likely7/Veyra-NRVideo) is a Windows 11 x64 video player with GPU video enhancement. This manifest installs the NVIDIA portable package (not the AMD package).
-
-```powershell
-scoop install lonefisher/veyra-nvidia
-```
-
-Scoop creates a **Veyra (NVIDIA)** Start Menu shortcut and preserves `runtime_local/user-data-2.0.0` between updates. The upstream archive includes a top-level folder, which the manifest flattens during installation. The repository's Excavator workflow checks official GitHub releases for updates.
-
 ### Jasna (NVIDIA)
 
 [Jasna](https://github.com/Kruk2/jasna) is a GPU-accelerated video mosaic detection and restoration tool. This manifest installs the official **Windows NVIDIA** release, which is distributed as a two-part 7z archive (download both numbered archive parts).
@@ -89,6 +79,5 @@ scoop update
 scoop update fishgram
 scoop update fishgram-beta
 scoop update rhi
-scoop update veyra-nvidia
 scoop update jasna
 ```
