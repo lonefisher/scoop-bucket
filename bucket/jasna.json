@@ -1,17 +1,17 @@
 {
-    "version": "0.13.1",
+    "version": "0.13.2",
     "description": "GPU-accelerated video mosaic detection and restoration tool (Windows NVIDIA build).",
     "homepage": "https://github.com/Kruk2/jasna",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/Kruk2/jasna/releases/download/v0.13.1/jasna-windows-nvidia-0.13.1.7z.001",
-                "https://github.com/Kruk2/jasna/releases/download/v0.13.1/jasna-windows-nvidia-0.13.1.7z.002"
+                "https://github.com/Kruk2/jasna/releases/download/v0.13.2/jasna-windows-nvidia-0.13.2.7z.001",
+                "https://github.com/Kruk2/jasna/releases/download/v0.13.2/jasna-windows-nvidia-0.13.2.7z.002"
             ],
             "hash": [
-                "99467db075b8767ae00590821f0526eda0268b09a89265ef33e52c59f6bf4aed",
-                "f5b3380578d44bc1a2cc10356a6b014bebbd34a9477e6db7c1cd273aca76b1b7"
+                "d2fab7da531e3f11517e02aeaa069338b5215e431ebe514cbee0901a3f1e4f44",
+                "9c36d57fd0e15e402539c9d1be3222ba84ce62d26ef34620f6bbc8d2ace4790b"
             ]
         }
     },
@@ -31,7 +31,7 @@
     ],
     "shortcuts": [
         [
-            "..\\0.13.1\\jasna.exe",
+            "..\\0.13.2\\jasna.exe",
             "Jasna"
         ]
     ],
