@@ -1,5 +1,5 @@
 {
-    "version": "2.9.7.6",
+    "version": "2.9.7.7",
     "description": "ReShade HDR Installer and graphics mod manager for Windows games.",
     "homepage": "https://github.com/RankFTW/RHI",
     "license": "GPL-3.0-only",
@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/RankFTW/RHI/releases/download/RHI-2.9.7.6/RHI-Setup.exe",
-            "hash": "e9085d8ddf0d5e72685a31cb7d23dfc24d0158d207830896c45ba07fdb371149"
+            "url": "https://github.com/RankFTW/RHI/releases/download/RHI-2.9.7.7/RHI-Setup.exe",
+            "hash": "07b6b91210372e69ddaf84f312bb2303cdaed3bd6f1322c05ab42dae2506f713"
         },
         "arm64": {
-            "url": "https://github.com/RankFTW/RHI/releases/download/RHI-2.9.7.6/RHI-Setup.exe",
-            "hash": "e9085d8ddf0d5e72685a31cb7d23dfc24d0158d207830896c45ba07fdb371149"
+            "url": "https://github.com/RankFTW/RHI/releases/download/RHI-2.9.7.7/RHI-Setup.exe",
+            "hash": "07b6b91210372e69ddaf84f312bb2303cdaed3bd6f1322c05ab42dae2506f713"
         }
     },
     "innosetup": true,
