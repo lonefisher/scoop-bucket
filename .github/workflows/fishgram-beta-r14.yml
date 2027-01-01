@@ -53,7 +53,11 @@ jobs:
           New-Item -ItemType Directory -Path $bucket, $config, "$env:SCOOP\shims" -Force | Out-Null
           @{last_update = (Get-Date).ToString('o'); use_isolated_path = $true; aria2_enabled = $false} |
               ConvertTo-Json | Set-Content "$config\config.json" -Encoding utf8NoBOM
-          $scoopScript = (Resolve-Path .\scoop_core\bin\scoop.ps1).Path
+          # Scoop looks up its shim executable under apps\scoop\current.
+          $core = Join-Path $env:SCOOP 'apps\scoop'
+          New-Item -ItemType Directory -Path $core -Force | Out-Null
+          New-Item -ItemType Junction -Path "$core\current" -Target (Resolve-Path .\scoop_core).Path | Out-Null
+          $scoopScript = "$core\current\bin\scoop.ps1"
 
           function Assert-Install($version, $hash) {
               $dir = Join-Path $app $version
@@ -67,6 +71,9 @@ jobs:
               }
               if ((Get-Content "$dir\externalupdater.d\scoop" -Raw) -ne $exe.Replace('\','/')) {
                   throw 'Incorrect Scoop updater marker'
+              }
+              if (!(Test-Path "$env:SCOOP\shims\fishgram-beta.exe" -PathType Leaf)) {
+                  throw 'Missing Scoop shim'
               }
               Write-Host "Verified $version executable, current, persistence and updater marker"
           }
