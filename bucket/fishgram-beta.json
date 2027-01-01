@@ -1,12 +1,12 @@
 {
-    "version": "7.4.7-r12-beta",
+    "version": "7.4.7-r14-beta",
     "description": "FishGram beta - unofficial Telegram Desktop client (Windows 11 x64 prerelease), installed separately from fishgram.",
     "homepage": "https://github.com/lonefisher/fishgram",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/lonefisher/fishgram/releases/download/v7.4.7-r12-beta/FishGram-7.4.7-r12-beta-windows-x64.zip",
-            "hash": "04fda36d111b66d3c455685aa3b83b19a024d0f43a9b3c86e4f923195987397c"
+            "url": "https://github.com/lonefisher/fishgram/releases/download/v7.4.7-r14-beta/FishGram-7.4.7-r14-beta-windows-x64.zip",
+            "hash": "f5f108e450ea714b711e755ec06906b0cf4ebaae3e63f221d55c774b8e83f49d"
         }
     },
     "pre_install": [
@@ -27,14 +27,14 @@
     ],
     "bin": [
         [
-            "..\\7.4.7-r12-beta\\Telegram.exe",
+            "..\\7.4.7-r14-beta\\Telegram.exe",
             "fishgram-beta",
             "-workdir \"$persist_dir\\FishGramBetaData\""
         ]
     ],
     "shortcuts": [
         [
-            "..\\7.4.7-r12-beta\\Telegram.exe",
+            "..\\7.4.7-r14-beta\\Telegram.exe",
             "Fishgram Beta",
             "-workdir \"$persist_dir\\FishGramBetaData\""
         ]
