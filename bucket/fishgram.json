@@ -1,12 +1,12 @@
 {
-    "version": "7.4.2-r13",
+    "version": "7.6.0-r15",
     "description": "Fishgram - unofficial Telegram Desktop client with restricted-chat global search (Windows 11 x64).",
     "homepage": "https://github.com/lonefisher/fishgram",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/lonefisher/fishgram/releases/download/v7.4.2-r13-beta/FishGram-7.4.2-r13-windows-x64.zip",
-            "hash": "dafa0fa4cf772221b093599bee4b5030b6ab6b03fdfefb554759d191577727a5"
+            "url": "https://github.com/lonefisher/fishgram/releases/download/v7.6.0-r15/FishGram-7.6.0-r15-windows-x64.zip",
+            "hash": "195c801c90e89faa39c1c72b5f2f4170b6c2123c4f7d48efe4cac088d8b6f513"
         }
     },
     "pre_install": [
@@ -27,23 +27,23 @@
     ],
     "bin": [
         [
-            "..\\7.4.2-r13\\Telegram.exe",
+            "..\\7.6.0-r15\\Telegram.exe",
             "fishgram",
             "-workdir \"$persist_dir\\FishGramData\""
         ]
     ],
     "shortcuts": [
         [
-            "..\\7.4.2-r13\\Telegram.exe",
+            "..\\7.6.0-r15\\Telegram.exe",
             "Fishgram",
             "-workdir \"$persist_dir\\FishGramData\""
         ]
     ],
     "persist": "FishGramData",
     "checkver": {
-        "url": "https://api.github.com/repos/lonefisher/fishgram/releases/tags/v7.4.2-r13-beta",
+        "url": "https://api.github.com/repos/lonefisher/fishgram/releases/tags/v7.6.0-r15",
         "jsonpath": "$.tag_name",
-        "regex": "v(7\\.4\\.2-r13)-beta"
+        "regex": "v(7\\.6\\.0-r15)"
     },
     "autoupdate": {
         "bin": [
@@ -62,15 +62,19 @@
         ],
         "architecture": {
             "64bit": {
-                "url": "https://github.com/lonefisher/fishgram/releases/download/v$version-beta/FishGram-$version-windows-x64.zip"
+                "url": "https://github.com/lonefisher/fishgram/releases/download/v$version/FishGram-$version-windows-x64.zip",
+                "hash": {
+                    "url": "https://github.com/lonefisher/fishgram/releases/download/v$version/SHA256SUMS",
+                    "regex": "$sha256\\s+$basename"
+                }
             }
         }
     },
     "notes": [
-        "Beta: large-scope search may take tens of seconds. Some search and update-recovery scenarios remain unverified; see the Release notes.",
-        "This candidate has not completed Windows UI or actual account testing; see the Release notes.",
-        "Run 'fishgram' or use the Fishgram shortcut. Accounts and settings persist in FishGramData.",
+        "Run 'fishgram' or use the Fishgram shortcut. Accounts and settings persist in FishGramData, separate from fishgram-beta's FishGramBetaData.",
         "Update with 'scoop update fishgram'. The client's built-in updater is disabled for this installation.",
-        "The package ID is fishgram; this remains a prerelease build, not a stable-release promotion. It can be installed while fishgram-beta is already installed. Accounts stay in FishGramData, separate from fishgram-beta's FishGramBetaData."
+        "Telegram.exe and TelegramWidgetHelper.exe have no embedded Authenticode signatures.",
+        "Windows UI, real-account use and RTX interactions have not been tested on a physical Windows PC for this release.",
+        "Large searches may take tens of seconds. Some search, retry and update recovery scenarios remain unverified. See the release notes."
     ]
 }
